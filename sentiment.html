@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Name - Feedback Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #0056b3;
+            --accent-color: #ffc107; /* Yellow for analysis/feedback */
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Navbar (Reused) */
+        .navbar {
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            height: 60px;
+        }
+        .navbar .logo { color: white; font-size: 24px; font-weight: 700; text-decoration: none; display: flex; align-items: center; }
+        .navbar .logo i { margin-right: 10px; font-size: 28px; }
+        .navbar-links { display: flex; }
+        .navbar-links a { color: white; text-align: center; padding: 18px 20px; text-decoration: none; transition: background-color 0.3s ease; font-weight: 600; }
+        .navbar-links a:hover { background-color: var(--secondary-color); }
+        .navbar .login-btn {
+            background-color: #28a745;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .navbar .login-btn:hover { background-color: #218838; transform: scale(1.05); }
+        .navbar .login-btn i { margin-right: 5px; }
+
+        /* Content */
+        .content {
+            padding: 40px 20px;
+            max-width: 750px; /* Increased width slightly for spacing */
+            margin: 40px auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+        .content h1 {
+            color: var(--primary-color); 
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .content p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* --- New Styling for Emoji next to Textarea --- */
+        .feedback-input-group {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start; /* Align textarea to the top */
+            margin-bottom: 20px;
+        }
+        .feedback-input-group textarea {
+            flex-grow: 1; /* Allows textarea to take up most of the space */
+            width: 100%; /* Needed for flex-grow to work properly */
+            padding: 15px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 200px;
+            font-size: 1em;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feedback-input-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+        }
+        .initial-emoji {
+            font-size: 4em; /* Large emoji size */
+            align-self: center; /* Center vertically within the flex container */
+            padding-top: 20px;
+            transition: transform 0.3s ease;
+        }
+        .initial-emoji:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        /* --- End New Styling --- */
+        
+        button {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(255, 193, 7, 0.4);
+        }
+        button:hover {
+            background-color: #e0a800;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 193, 7, 0.6);
+        }
+
+        /* Analysis Result (Unchanged) */
+        #analysis-result {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid;
+            border-radius: 8px;
+            text-align: left;
+            display: none;
+            background-color: #fff3cd; 
+            transition: all 0.5s ease;
+            animation: slideInBottom 0.5s ease-out forwards;
+        }
+        #analysis-result h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        #analysis-result .sentiment-emoji {
+            font-size: 1.8em; 
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+
+        /* Dynamic Colors for Simulation (Unchanged) */
+        .sentiment-positive { border-color: #28a745 !important; background-color: #d4edda !important; color: #155724; }
+        .sentiment-negative { border-color: #dc3545 !important; background-color: #f8d7da !important; color: #721c24; }
+        .sentiment-neutral { border-color: #17a2b8 !important; background-color: #d1ecf1 !important; color: #0c5460; }
+        
+        /* Animations (Unchanged) */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInBottom { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+    <script>
+        function performSentimentAnalysis() {
+            const feedbackText = document.getElementById('feedback').value;
+            const resultDiv = document.getElementById('analysis-result');
+            
+            if (feedbackText.trim() === "") {
+                alert("Please enter your feedback first.");
+                return;
+            }
+            
+            // --- SIMPLE CLIENT-SIDE SIMULATION ---
+            let sentiment = "Neutral";
+            let sentimentClass = "sentiment-neutral";
+            let emoji = "😐"; // Neutral emoji by default
+            
+            const lowerCaseText = feedbackText.toLowerCase();
+            
+            if (lowerCaseText.includes("excellent") || lowerCaseText.includes("great") || lowerCaseText.includes("happy") || lowerCaseText.includes("satisfied") || lowerCaseText.includes("best") || lowerCaseText.includes("good")) {
+                sentiment = "Positive";
+                sentimentClass = "sentiment-positive";
+                emoji = "😊"; // Positive emoji
+            } else if (lowerCaseText.includes("bad") || lowerCaseText.includes("poor") || lowerCaseText.includes("unhappy") || lowerCaseText.includes("delay") || lowerCaseText.includes("rude") || lowerCaseText.includes("terrible") || lowerCaseText.includes("worst")) {
+                sentiment = "Negative";
+                sentimentClass = "sentiment-negative";
+                emoji = "😞"; // Negative emoji
+            }
+            
+            // Apply dynamic class and content
+            resultDiv.className = sentimentClass;
+            resultDiv.innerHTML = `<h3><i class="fas fa-chart-bar"></i> Analysis Result (Simulated)</h3>
+                                   <p><strong>Detected Sentiment:</strong> <span style="font-weight: bold;">${sentiment}</span> <span class="sentiment-emoji">${emoji}</span></p>
+                                   <p>Your feedback is logged. A real system uses AI to process large volumes of data for service improvement.</p>`;
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-hospital"></i>Hospital Name</a>
+        <div class="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="sentiment.html">Feedback Analysis</a>
+            <a href="text_to_speech.html">T to S</a>
+        </div>
+        <a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i>Login</a>
+    </div>
+
+    <div class="content">
+        <h1>Patient Feedback Analysis <i class="fas fa-comment-dots"></i></h1>
+        <p>Please share your detailed experience with our hospital services. Our system will analyze your sentiment immediately.</p>
+        
+        <div class="feedback-input-group">
+            <textarea id="feedback" placeholder="Type your honest feedback here (e.g., 'The nurses were excellent, but the wait time was too long')."></textarea>
+            <div class="initial-emoji">✍️</div>
+        </div>
+        
+        <button onclick="performSentimentAnalysis()"><i class="fas fa-microscope"></i> Analyze & Submit Feedback</button>
+
+        <div id="analysis-result">
+            </div>
+    </div>
+
+</body>
+</html>

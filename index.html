@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Name - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --secondary-color: #0056b3; /* Darker Blue */
+            --accent-color: #28a745; /* Green */
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --dark-bg: #e2e6ea;
+            --shadow-light: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-medium: 0 6px 18px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            height: 60px;
+        }
+        .navbar .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .navbar .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        .navbar-links {
+            display: flex;
+        }
+        .navbar-links a {
+            color: white;
+            text-align: center;
+            padding: 18px 20px;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-weight: 600;
+            position: relative;
+        }
+        .navbar-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            border-radius: 4px;
+        }
+        .navbar .login-btn {
+            background-color: var(--accent-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .navbar .login-btn:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+        .navbar .login-btn i {
+            margin-right: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 123, 255, 0.75), rgba(0, 86, 179, 0.85)), url('https://via.placeholder.com/1500x600/007bff/FFFFFF?text=Modern+Hospital+Exterior') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            animation: fadeIn 1s ease-out;
+        }
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            animation: slideInTop 1s ease-out;
+        }
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            animation: slideInBottom 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+        .hero .btn {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: var(--shadow-light);
+            animation: fadeIn 1s ease-out 0.6s forwards;
+            opacity: 0;
+            display: inline-block;
+        }
+        .hero .btn:hover {
+            background-color: #218838;
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section h2 {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+        .section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* Service Cards */
+        .service-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .service-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        .service-card:nth-child(1) { animation-delay: 0.2s; }
+        .service-card:nth-child(2) { animation-delay: 0.4s; }
+        .service-card:nth-child(3) { animation-delay: 0.6s; }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-medium);
+        }
+        .service-card i {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        .service-card p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(90deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInTop { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes slideInBottom { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-hospital"></i>Hospital Name</a>
+        <div class="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="sentiment.html">Feedback Analysis</a>
+            <a href="text_to_speech.html">T to S</a>
+        </div>
+        <a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i>Login</a>
+    </div>
+
+    <header class="hero">
+        <h1>Your Health, Our Priority</h1>
+        <p>Providing compassionate and comprehensive care with cutting-edge technology.</p>
+        <a href="about.html" class="btn">Learn More About Us</a>
+    </header>
+
+    <section class="section">
+        <h2>Our Core Services</h2>
+        <div class="service-cards">
+            <div class="service-card">
+                <i class="fas fa-user-md"></i>
+                <h3>Expert Doctors</h3>
+                <p>Access to a team of highly qualified and experienced medical professionals.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-syringe"></i>
+                <h3>Advanced Treatments</h3>
+                <p>State-of-the-art medical procedures and personalized treatment plans.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-heartbeat"></i>
+                <h3>24/7 Emergency</h3>
+                <p>Round-the-clock emergency care for all critical medical situations.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2023 Hospital Name. All rights reserved.</p>
+    </footer>
+    <script>
+    window.watsonAssistantChatOptions = {
+        integrationID: "87ea3b5b-157a-41c1-be55-b64fa3b46fc9", // The ID of this integration.
+        region: "au-syd", // The region your integration is hosted in.
+        serviceInstanceID: "3da56eb8-dabb-431c-9e00-2c2e0bf5e1e5", // The ID of your service instance.
+        onLoad: async (instance) => { await instance.render(); }
+    };
+    setTimeout(function(){
+        const t=document.createElement('script');
+        t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+        document.head.appendChild(t);
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Name - About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #0056b3;
+            --accent-color: #28a745;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --shadow-light: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Navbar (Reused from index.html for consistency) */
+        .navbar {
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            height: 60px;
+        }
+        .navbar .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .navbar .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        .navbar-links {
+            display: flex;
+        }
+        .navbar-links a {
+            color: white;
+            text-align: center;
+            padding: 18px 20px;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-weight: 600;
+        }
+        .navbar-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            border-radius: 4px;
+        }
+        .navbar .login-btn {
+            background-color: var(--accent-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .navbar .login-btn:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+        .navbar .login-btn i {
+            margin-right: 5px;
+        }
+
+        /* Content */
+        .content {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+        .content h1 {
+            font-size: 2.8em;
+            color: var(--primary-color);
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .content h2 {
+            color: var(--secondary-color);
+            margin-top: 30px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 10px;
+        }
+        .content p, .content li {
+            font-size: 1.1em;
+            color: #555;
+        }
+        .content ul {
+            list-style: none;
+            padding-left: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .content ul li {
+            background-color: var(--light-bg);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .content ul li:hover {
+            transform: scale(1.02);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-hospital"></i>Hospital Name</a>
+        <div class="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="sentiment.html">Feedback Analysis</a>
+            <a href="text_to_speech.html">T to S</a>
+        </div>
+        <a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i>Login</a>
+    </div>
+
+    <div class="content">
+        <h1>About Our Hospital <i class="fas fa-info-circle"></i></h1>
+        <p><strong>Our Mission:</strong> To deliver world-class healthcare services with a focus on patient safety, excellence, and respect, making quality care accessible to everyone in the community.</p>
+        
+        <p><strong>History:</strong> Established in 1995, Hospital Name has grown from a small community clinic to a major multi-specialty healthcare provider. We are committed to embracing the latest medical technology and research to ensure the best patient outcomes.</p>
+        
+        <h2>Our Core Values</h2>
+        <ul>
+            <li><strong>Compassion:</strong> Caring for every patient with empathy and kindness.</li>
+            <li><strong>Excellence:</strong> Striving for the highest quality in medical practice and service delivery.</li>
+            <li><strong>Integrity:</strong> Adhering to the highest ethical and professional standards in all operations.</li>
+            <li><strong>Innovation:</strong> Continuously improving through new technology and modern medical methods.</li>
+        </ul>
+        
+        <h2>Leadership</h2>
+        <p>Our hospital is guided by a visionary leadership team dedicated to upholding our standards of care and fostering a culture of continuous improvement.</p>
+    </div>
+
+</body>
+</html>

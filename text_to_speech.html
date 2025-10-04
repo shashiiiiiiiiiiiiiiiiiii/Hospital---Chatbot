@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Name - Text to Speech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #0056b3;
+            --tts-color: #17a2b8; /* Teal/Cyan for T to S */
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Navbar (Reused) */
+        .navbar {
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            height: 60px;
+        }
+        .navbar .logo { color: white; font-size: 24px; font-weight: 700; text-decoration: none; display: flex; align-items: center; }
+        .navbar .logo i { margin-right: 10px; font-size: 28px; }
+        .navbar-links { display: flex; }
+        .navbar-links a { color: white; text-align: center; padding: 18px 20px; text-decoration: none; transition: background-color 0.3s ease; font-weight: 600; }
+        .navbar-links a:hover { background-color: var(--secondary-color); }
+        .navbar .login-btn {
+            background-color: #28a745;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .navbar .login-btn:hover { background-color: #218838; transform: scale(1.05); }
+        .navbar .login-btn i { margin-right: 5px; }
+
+        /* Content */
+        .content {
+            padding: 40px 20px;
+            max-width: 700px;
+            margin: 40px auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+        .content h1 {
+            color: var(--tts-color); 
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .content p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        textarea {
+            width: 95%;
+            padding: 15px;
+            margin-bottom: 25px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 180px;
+            font-size: 1em;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        textarea:focus {
+            border-color: var(--tts-color);
+            outline: none;
+            box-shadow: 0 0 8px rgba(23, 162, 184, 0.5);
+        }
+        
+        /* Controls */
+        .controls { 
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .controls button {
+            background-color: var(--tts-color);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(23, 162, 184, 0.4);
+            flex-grow: 1;
+            max-width: 250px;
+        }
+        .controls button:hover {
+            background-color: #138496;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(23, 162, 184, 0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+    <script>
+        function speakText() {
+            const textToSpeak = document.getElementById('speech-text').value;
+
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                // Set language for better pronunciation (optional)
+                utterance.lang = 'en-US'; 
+                
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Text-to-Speech is not supported in your browser. Please update your browser.');
+            }
+        }
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-hospital"></i>Hospital Name</a>
+        <div class="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="sentiment.html">Feedback Analysis</a>
+            <a href="text_to_speech.html">T to S</a>
+        </div>
+        <a href="login.html" class="login-btn"><i class="fas fa-sign-in-alt"></i>Login</a>
+    </div>
+
+    <div class="content">
+        <h1>Text-to-Speech Accessibility Tool <i class="fas fa-volume-up"></i></h1>
+        <p>Type or paste any text below and click 'Speak' to hear it read aloud. This tool enhances accessibility for our users.</p>
+        <textarea id="speech-text" placeholder="Enter the text you want to convert to speech here..." >Welcome to the Hospital Name website. We are dedicated to your health and well-being. Please use this tool for any information you need read aloud.</textarea>
+        
+        <div class="controls">
+            <button onclick="speakText()"><i class="fas fa-play"></i> Speak Text</button>
+            <button onclick="stopSpeech()"><i class="fas fa-stop"></i> Stop Speech</button>
+        </div>
+    </div>
+
+</body>
+</html>
